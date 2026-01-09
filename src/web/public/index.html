@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Translation Bot - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1>🌐 Translation Bot Dashboard</h1>
+            <form id="login-form">
+                <input type="password" id="password" placeholder="Admin Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="login-error" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        <nav class="navbar">
+            <h1>🌐 Translation Bot Dashboard</h1>
+            <div class="nav-right">
+                <span id="bot-name"></span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Stats Section -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Servers</h3>
+                    <p id="stat-guilds" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="stat-users" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Uptime</h3>
+                    <p id="stat-uptime" class="stat-number">0h 0m</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Memory</h3>
+                    <p id="stat-memory" class="stat-number">0 MB</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="servers">Servers</button>
+                <button class="tab" data-tab="channels">Active Channels</button>
+                <button class="tab" data-tab="server-wide">Server-Wide Settings</button>
+                <button class="tab" data-tab="linked">Linked Channels</button>
+            </div>
+
+            <!-- Servers Tab -->
+            <div id="servers-tab" class="tab-content active">
+                <h2>Manage Servers</h2>
+                <div id="servers-list" class="servers-grid"></div>
+            </div>
+
+            <!-- Active Channels Tab -->
+            <div id="channels-tab" class="tab-content">
+                <h2>Active Auto-Translate Channels</h2>
+                <div id="active-channels-list" class="channels-list"></div>
+            </div>
+
+            <!-- Server-Wide Tab -->
+            <div id="server-wide-tab" class="tab-content">
+                <h2>Server-Wide Auto-Translate</h2>
+                <div id="server-wide-list" class="channels-list"></div>
+            </div>
+
+            <!-- Linked Channels Tab -->
+            <div id="linked-tab" class="tab-content">
+                <h2>Linked Channel Groups</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Messages sent in linked channels are automatically translated and cross-posted to all other channels in the group.
+                </p>
+                <button class="btn-primary" onclick="openCreateLinkModal()" style="margin-bottom: 20px;">
+                    ➕ Create New Link Group
+                </button>
+                <div id="linked-groups-list" class="channels-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Server Modal -->
+    <div id="server-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCreateLinkModal()">&times;</span>
+            <h2>Create Linked Channel Group</h2>
+            <div id="create-link-body">
+                <p>Select a server and add channels with their target languages:</p>
+                <label for="link-server-select">Server:</label>
+                <select id="link-server-select" class="language-input" onchange="loadChannelsForLink()">
+                    <option value="">-- Select a server --</option>
+                </select>
+                
+                <div id="link-channels-container" style="margin-top: 20px;">
+                    <h3>Channels to Link:</h3>
+                    <div id="link-channels-list"></div>
+                    <button class="btn-secondary" onclick="addLinkChannel()">+ Add Channel</button>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeCreateLinkModal()">Cancel</button>
+                    <button class="btn-primary" onclick="saveLinkGroup()">Create Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <   </div>
+    </div>
+
+    <!-- Server Modal -->
+    <div id="server-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Manage Server</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Add Channel to Group Modal -->
+    <div id="add-to-group-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddToGroupModal()">&times;</span>
+            <h2>Add Channel to Group</h2>
+            <div id="add-to-group-body">
+                <input type="hidden" id="target-group-id">
+                <input type="hidden" id="target-guild-id">
+                
+                <label for="add-channel-select">Channel:</label>
+                <select id="add-channel-select" class="language-input">
+                    <option value="">-- Select a channel --</option>
+                </select>
+                
+                <label for="add-channel-language" style="margin-top: 15px;">Language:</label>
+                <input type="text" id="add-channel-language" class="language-input" placeholder="e.g., english, es, fr">
+                
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeAddToGroupModal()">Cancel</button>
+                    <button class="btn-primary" onclick="saveAddToGroup()">Add Channel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

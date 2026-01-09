@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build: .
+    container_name: discord-translation-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/bot_database.db
+      - WEB_PORT=3000
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist database
+      - bot-data:/app/data
+      # Mount logs directory (optional)
+      - ./logs:/app/logs
+    networks:
+      - bot-network
+    # Resource limits (optional, adjust as needed)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+volumes:
+  bot-data:
+    driver: local
+
+networks:
+  bot-network:
+    driver: bridge

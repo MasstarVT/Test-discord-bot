@@ -1,0 +1,37 @@
+# Node modules
+node_modules/
+npm-debug.log
+
+# Environment files
+.env
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Database files (will be in volume)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Python reference file
+Refrence.py
+
+# Setup scripts
+setup.sh

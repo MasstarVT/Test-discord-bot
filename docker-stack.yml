@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    image: discord-translation-bot:latest
+    container_name: discord-translation-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/bot_database.db
+    volumes:
+      # Persist database
+      - bot-data:/app/data
+    networks:
+      - bot-network
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+volumes:
+  bot-data:
+    driver: local
+
+networks:
+  bot-network:
+    driver: overlay
+    attachable: true
